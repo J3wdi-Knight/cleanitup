@@ -1,0 +1,23 @@
+#!/bin/bash
+
+safety_caches=( "$HOME/.cache/thumbnails/" "$HOME/.local/share/Trash/" "$HOME/.cache/mozilla/firefox/" )
+
+function cleanitup() {
+    for dir in "${safety_caches[@]}"; do
+        find "$dir" -type f -mtime +30 -delete 2>/dev/null
+    done
+}
+
+for i; do
+    case $i in
+        "-d"|"--dub"|"dub")
+            find ~ -type f -printf "%f %s \n" | sort | uniq -d
+            ;;
+        "-c"|"--clean"|"clean")
+            cleanitup
+            ;;
+        ""|*)
+          echo "Введите -d чтобы увидеть дубликаты"
+          echo "Введите -c чтобы удалить кэш"
+    esac
+done
